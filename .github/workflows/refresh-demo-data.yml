@@ -2,7 +2,7 @@ name: Refresh demo data
 
 on:
   schedule:
-    - cron: "23 4 * * 1"
+    - cron: "23 4 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -40,4 +40,5 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -f lead_bedrift_scores.csv doffin_notices_detaljert.csv
           git diff --cached --quiet && echo "Ingen endringer" || git commit -m "Oppdater demo-data"
+          git pull --rebase origin master
           git push
